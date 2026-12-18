@@ -98,6 +98,13 @@ section.content{padding:145px 5.5vw}.section-head{display:flex;justify-content:s
 .war-blast{position:absolute;left:55%;top:42%;width:20vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(200,255,66,.8),rgba(118,231,226,.2) 24%,transparent 68%);opacity:0;transform:scale(.2)}
 @media(max-width:800px){.war-city{height:48%;bottom:8%}.war-titan{right:7%;height:34vh;width:22vw;bottom:12%}.war-caption{top:15%;left:6vw}.war-caption b{max-width:70vw}.war-defender{left:24%}.war-drone{width:28px}.war-grid{height:55%}}
 
+
+/* Explicit scene layers: keep chapter 03 visible long enough to read */
+#intro-scene-03{z-index:3}
+#intro-scene-04{z-index:4}
+#intro-scene-03 .frame-caption{opacity:1}
+@media(prefers-reduced-motion:reduce){#intro-scene-03{opacity:1!important;transform:none!important}}
+
 </style>
 </head>
 <body class="loading">
@@ -105,8 +112,8 @@ section.content{padding:145px 5.5vw}.section-head{display:flex;justify-content:s
   <div class="intro-frames" aria-hidden="true">
     <div class="intro-frame frame-portal"><div class="frame-caption">SEQUENCE 01 / OPEN THE GATE<b>ENTER THE <i>UNKNOWN.</i></b></div><div class="intro-frame-number">01</div></div>
     <div class="intro-frame frame-crystal"><div class="frame-caption">SEQUENCE 02 / FORM IN MOTION<b>MATTER BECOMES <i>MEANING.</i></b></div><div class="intro-frame-number">02</div></div>
-    <div class="intro-frame frame-city"><div class="frame-caption">SEQUENCE 03 / BUILD A NEW WORLD<b>DESIGN THE <i>NEXT.</i></b></div><div class="intro-frame-number">03</div></div> 
-    <div class="intro-frame frame-warcity">
+    <div id="intro-scene-03" class="intro-frame frame-city"><div class="frame-caption">SEQUENCE 03 / BUILD A NEW WORLD<b>DESIGN THE <i>NEXT.</i></b></div><div class="intro-frame-number">03</div></div> 
+    <div id="intro-scene-04" class="intro-frame frame-warcity">
       <div class="war-sky"><div class="war-sun"></div><div class="war-grid"></div>
         <div class="war-city"><i class="war-tower" style="--h:22%"></i><i class="war-tower" style="--h:59%"></i><i class="war-tower" style="--h:38%"></i><i class="war-tower" style="--h:75%"></i><i class="war-tower" style="--h:54%"></i><i class="war-tower" style="--h:33%"></i><i class="war-tower" style="--h:70%"></i><i class="war-tower" style="--h:49%"></i><i class="war-tower" style="--h:28%"></i><i class="war-tower" style="--h:65%"></i><i class="war-tower" style="--h:44%"></i><i class="war-tower" style="--h:23%"></i><i class="war-tower" style="--h:60%"></i><i class="war-tower" style="--h:39%"></i><i class="war-tower" style="--h:76%"></i><i class="war-tower" style="--h:55%"></i><i class="war-tower" style="--h:34%"></i><i class="war-tower" style="--h:71%"></i><i class="war-tower" style="--h:50%"></i></div>
         <div class="war-titan"><span class="war-titan-core"></span><i class="war-titan-limb left"></i><i class="war-titan-limb right"></i><i class="war-titan-leg left"></i><i class="war-titan-leg right"></i></div>
@@ -156,12 +163,13 @@ section.content{padding:145px 5.5vw}.section-head{display:flex;justify-content:s
 (()=>{'use strict';
 const $=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const intro=$('#cinematic-intro'),bar=$('#loader-bar'),pct=$('#load-percent'),phase=$('#intro-phase'),skip=$('#intro-skip');let introDone=false,introStart=performance.now();
-const phases=[['BOOTING CREATIVE CORE',0],['MAPPING NEW DIMENSIONS',17],['SYNCHRONIZING WORLDS',32],['RAISING THE NEON CITY',51],['MACHINE UPRISING DETECTED',68],['WELCOME TO NØVA',94]];
+const phases=[['BOOTING CREATIVE CORE',0],['MAPPING NEW DIMENSIONS',17],['SYNCHRONIZING WORLDS',32],['RAISING THE NEON CITY',55],['MACHINE UPRISING DETECTED',72],['WELCOME TO NØVA',94]];
 function finishIntro(){if(introDone)return;introDone=true;intro.classList.add('exit');document.body.classList.remove('loading');if(window.gsap&&!reduced)gsap.from('.hero-copy>*',{y:35,opacity:0,duration:1.15,stagger:.14,ease:'power4.out',delay:.15});}
 skip.addEventListener('click',finishIntro);
 if(window.gsap&&!reduced){
  const introTL=gsap.timeline();
- introTL.to('.intro-frame:nth-child(1)',{opacity:1,scale:1,duration:1.25},0)
+ introTL.set('.intro-frame',{opacity:0,scale:1.08})
+ .to('.intro-frame:nth-child(1)',{opacity:1,scale:1,duration:1.25},0)
  .to('.intro-pretitle',{opacity:1,y:0,duration:.6},.25)
  .to('.intro-mark',{opacity:1,scale:1,duration:1,ease:'expo.out'},.5)
  .to('.intro-statement',{opacity:1,y:0,duration:.7},1)
@@ -174,39 +182,42 @@ if(window.gsap&&!reduced){
  .to('.intro-orbit-label',{opacity:1,duration:.6},5.55)
  .to('.intro-character-glow',{opacity:1,duration:.9},5.6)
  .to('.intro-beam',{opacity:.8,top:'100%',duration:1.3},5.8)
- .to('.intro-frame:nth-child(2)',{opacity:0,scale:1.12,duration:.8},6.25)
- .to('.intro-frame:nth-child(3)',{opacity:1,scale:1,duration:1.1},6.55)
- .to('.intro-console',{opacity:0,x:-35,duration:.55},6.7)
- .to('.intro-equation',{opacity:0,y:18,duration:.5},6.85)
- .to('.intro-orbit-label',{opacity:0,duration:.4},7.3)
- .to('.intro-frame:nth-child(3)',{opacity:0,scale:1.12,duration:.8},9.2)
- .to('.intro-frame:nth-child(4)',{opacity:1,scale:1,duration:1.1},9.45)
- .to('.war-city',{className:'war-city war-city-rise',duration:.1},9.65)
- .to('.war-sun',{opacity:1,scale:1.1,duration:1.5},9.8)
- .to('.war-caption',{opacity:1,y:0,duration:.9},10.1)
- .to('.war-titan',{opacity:1,y:0,scale:1,duration:1.4,ease:'power3.out'},10.7)
- .to('.war-drone',{opacity:1,stagger:.25,duration:.5},11.1)
- .to('.war-defender',{opacity:1,y:-12,stagger:.35,duration:.7},11.65)
- .to('.war-titan-limb.left',{rotation:25,duration:1.1,yoyo:true,repeat:1},12.2)
- .to('.war-titan-limb.right',{rotation:-32,duration:1,yoyo:true,repeat:1},12.5)
- .to('.war-drone.d1',{x:'34vw',y:'-8vh',duration:2.2,ease:'power1.inOut'},12.3)
- .to('.war-drone.d2',{x:'-28vw',y:'14vh',duration:2.4,ease:'power1.inOut'},12.45)
- .to('.war-drone.d3',{x:'-12vw',y:'28vh',duration:2,duration:2},12.6)
- .to('.war-blast',{opacity:.9,scale:2.4,duration:.45},13.2)
- .to('.war-blast',{opacity:0,scale:3.8,duration:.9},13.65)
- .to('.war-titan-core',{scale:1.9,opacity:.45,duration:.45,yoyo:true,repeat:3},13.5)
- .to('.war-caption',{opacity:0,y:-18,duration:.5},15.35)
- .to('.intro-frame:nth-child(4)',{opacity:0,scale:1.16,duration:1},16.1)
- .to('.intro-character-glow',{opacity:0,duration:.5},16.25)
- .to('.intro-final-flash',{opacity:.85,duration:.14},17.15)
- .to('.intro-final-flash',{opacity:0,duration:.7},17.3)
- .to('.intro-center',{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.01},17.45)
- .to('.intro-pretitle',{opacity:1,y:0,duration:.45},17.5)
- .to('.intro-mark',{opacity:1,scale:1,duration:.85,ease:'back.out(1.4)'},17.55)
- .to('.intro-line',{width:'78%',duration:.6},17.95)
- .to('.intro-statement',{opacity:1,y:0,duration:.55},18.1);
+ .to('.intro-frame:nth-child(2)',{opacity:0,scale:1.12,duration:.8},6.15)
+ .to('#intro-scene-03',{opacity:1,scale:1,duration:1.15,ease:'power2.out'},6.45)
+ .to('.intro-console',{opacity:0,x:-35,duration:.55},6.65)
+ .to('.intro-equation',{opacity:0,y:18,duration:.5},6.8)
+ .to('.intro-orbit-label',{opacity:0,duration:.4},7.2)
+ .to('#intro-scene-03',{opacity:1,scale:1.025,duration:2.4,ease:'none'},7.6)
+ .to('#intro-scene-03',{opacity:0,scale:1.12,duration:1.0},10.45)
+ .to('#intro-scene-04',{opacity:1,scale:1,duration:1.1},10.75)
+ .to('.war-city',{y:0,duration:2.4,ease:'power3.out'},10.9)
+ .to('.war-sun',{opacity:1,scale:1.1,duration:1.5},11.1)
+ .to('.war-caption',{opacity:1,y:0,duration:.9},11.35)
+ .to('.war-titan',{opacity:1,y:0,scale:1,duration:1.4,ease:'power3.out'},11.95)
+ .to('.war-drone',{opacity:1,stagger:.25,duration:.5},12.35)
+ .to('.war-defender',{opacity:1,y:-12,stagger:.35,duration:.7},12.9)
+ .to('.war-titan-limb.left',{rotation:25,duration:1.1,yoyo:true,repeat:1},13.45)
+ .to('.war-titan-limb.right',{rotation:-32,duration:1,yoyo:true,repeat:1},13.75)
+ .to('.war-drone.d1',{x:'34vw',y:'-8vh',duration:2.2,ease:'power1.inOut'},13.55)
+ .to('.war-drone.d2',{x:'-28vw',y:'14vh',duration:2.4,ease:'power1.inOut'},13.7)
+ .to('.war-drone.d3',{x:'-12vw',y:'28vh',duration:2,ease:'power1.inOut'},13.85)
+ .to('.war-blast',{opacity:.9,scale:2.4,duration:.45},14.45)
+ .to('.war-blast',{opacity:0,scale:3.8,duration:.9},14.9)
+ .to('.war-titan-core',{scale:1.9,opacity:.45,duration:.45,yoyo:true,repeat:3},14.75)
+ .to('.war-caption',{opacity:0,y:-18,duration:.5},16.6)
+ .to('#intro-scene-04',{opacity:0,scale:1.16,duration:1},17.35)
+ .to('.intro-character-glow',{opacity:0,duration:.5},17.5)
+ .to('.intro-final-flash',{opacity:.85,duration:.14},18.4)
+ .to('.intro-final-flash',{opacity:0,duration:.7},18.55)
+ .to('.intro-center',{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.01},18.7)
+ .to('.intro-pretitle',{opacity:1,y:0,duration:.45},18.75)
+ .to('.intro-mark',{opacity:1,scale:1,duration:.85,ease:'back.out(1.4)'},18.8)
+ .to('.intro-line',{width:'78%',duration:.6},19.2)
+ .to('.intro-statement',{opacity:1,y:0,duration:.55},19.35);
+}else{
+ document.querySelector('#intro-scene-03')?.classList.add('is-active');
 }
-function introProgress(now){if(introDone)return;const elapsed=now-introStart,p=Math.min(100,elapsed/19000*100);bar.style.width=p+'%';pct.textContent=Math.floor(p).toString().padStart(2,'0')+'%';for(const item of phases)if(p>=item[1])phase.textContent=item[0];if(p>=100){finishIntro();return}requestAnimationFrame(introProgress)}requestAnimationFrame(introProgress);
+function introProgress(now){if(introDone)return;const elapsed=now-introStart,p=Math.min(100,elapsed/21000*100);bar.style.width=p+'%';pct.textContent=Math.floor(p).toString().padStart(2,'0')+'%';for(const item of phases)if(p>=item[1])phase.textContent=item[0];if(p>=100){finishIntro();return}requestAnimationFrame(introProgress)}requestAnimationFrame(introProgress);
 const scrollBar=$('#scroll-progress'),scrollValue=$('#scroll-value');let scrollTick=false;function updateScrollUI(){const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(1,scrollY/max):0;scrollBar.style.transform='scaleX('+p+')';scrollValue.textContent=Math.round(p*100).toString().padStart(2,'0');scrollTick=false}addEventListener('scroll',()=>{if(!scrollTick){requestAnimationFrame(updateScrollUI);scrollTick=true}},{passive:true});updateScrollUI();
 $('#menu-btn').addEventListener('click',()=>{$('#nav').classList.toggle('open');$('#menu-btn').textContent=$('#nav').classList.contains('open')?'CLOSE ×':'MENU +'});
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
