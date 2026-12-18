@@ -65,6 +65,39 @@ section.content{padding:145px 5.5vw}.section-head{display:flex;justify-content:s
 .contact h2{position:relative}.contact h2:after{content:'↗';position:absolute;font:clamp(20px,3vw,42px) var(--mono);color:var(--lime);margin:12px 0 0 24px}
 @media(max-width:800px){.intro-console{left:6vw;top:17%;width:62vw;font-size:7px}.intro-equation{left:6vw;bottom:19%;font-size:16px}.intro-orbit-label{right:6vw;top:17%;font-size:7px}.intro-character-glow{right:-8%;top:24%;width:65vw;height:42vh}.hero:after{display:none}.hero-copy:after{margin-top:24px}.section-head:after{font-size:24px}.contact h2:after{margin-left:10px}}
 
+ 
+/* NØVA / rising cyber-city + original android war sequence */
+.frame-warcity:before{inset:0;opacity:1;background:linear-gradient(180deg,rgba(4,8,12,.08),rgba(4,8,12,.12) 48%,rgba(4,8,12,.92)),radial-gradient(ellipse at 50% 72%,rgba(26,255,186,.22),transparent 48%);transform:none;animation:none}
+.war-sky{position:absolute;inset:0;overflow:hidden;perspective:650px}
+.war-grid{position:absolute;left:-20%;right:-20%;bottom:-35%;height:72%;background:linear-gradient(rgba(118,231,226,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(118,231,226,.13) 1px,transparent 1px);background-size:46px 34px;transform:rotateX(67deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000 35%)}
+.war-city{position:absolute;left:-4%;right:-4%;bottom:8%;height:60%;display:flex;align-items:end;justify-content:space-around;gap:5px;transform:translateY(110%);filter:drop-shadow(0 0 18px rgba(65,255,202,.16))}
+.war-tower{position:relative;display:block;flex:1;max-width:9%;height:var(--h);background:linear-gradient(90deg,#071317,#152b30 48%,#091519);border:1px solid rgba(118,231,226,.28);box-shadow:inset 0 0 22px rgba(118,231,226,.08),0 0 18px rgba(40,255,190,.08)}
+.war-tower:before{content:'';position:absolute;inset:8px 5px;background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(118,231,226,.52) 14px 15px,transparent 16px 24px);opacity:.5}
+.war-tower:after{content:'';position:absolute;left:48%;top:-28px;width:1px;height:28px;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.war-city-rise{animation:cityRise 2.4s cubic-bezier(.16,.8,.22,1) forwards}
+@keyframes cityRise{to{transform:translateY(0)}}
+.war-sun{position:absolute;left:66%;bottom:27%;width:25vw;max-width:340px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(200,255,66,.2),rgba(118,231,226,.1) 35%,transparent 70%);box-shadow:0 0 90px rgba(200,255,66,.13);opacity:0}
+.war-titan{position:absolute;right:17%;bottom:12%;width:clamp(105px,17vw,230px);height:clamp(240px,44vh,470px);opacity:0;transform:translateY(80px) scale(.85);filter:drop-shadow(0 0 24px rgba(200,255,66,.22))}
+.war-titan:before{content:'';position:absolute;left:34%;top:0;width:32%;height:15%;background:linear-gradient(135deg,#8caaa3,#142328 55%,#071014);clip-path:polygon(22% 0,78% 0,100% 55%,75% 100%,25% 100%,0 55%);border:1px solid rgba(200,255,66,.4)}
+.war-titan:after{content:'';position:absolute;left:22%;top:18%;width:56%;height:37%;background:linear-gradient(90deg,#0c171b,#54706a 48%,#101d21);clip-path:polygon(18% 0,82% 0,100% 20%,86% 100%,14% 100%,0 20%);border:1px solid rgba(118,231,226,.35)}
+.war-titan-core{position:absolute;z-index:2;left:45%;top:28%;width:10%;aspect-ratio:1;border-radius:50%;background:var(--lime);box-shadow:0 0 12px 5px rgba(200,255,66,.75),0 0 42px 18px rgba(200,255,66,.28)}
+.war-titan-limb{position:absolute;z-index:1;top:18%;width:19%;height:42%;background:linear-gradient(90deg,#101b20,#526d68,#0a1418);border:1px solid rgba(118,231,226,.3);transform-origin:top;border-radius:8px}
+.war-titan-limb.left{left:8%;transform:rotate(13deg)}.war-titan-limb.right{right:8%;transform:rotate(-18deg)}
+.war-titan-leg{position:absolute;top:52%;width:22%;height:44%;background:linear-gradient(90deg,#10191d,#435b58,#0b1418);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.war-titan-leg.left{left:25%}.war-titan-leg.right{right:25%}
+.war-drone{position:absolute;width:42px;height:12px;border:1px solid rgba(118,231,226,.8);background:#142328;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);filter:drop-shadow(0 0 9px #76e7e2);opacity:0}
+.war-drone:after{content:'';position:absolute;left:45%;top:40%;width:10%;height:20%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.war-drone.d1{left:12%;top:40%}.war-drone.d2{right:12%;top:31%}.war-drone.d3{left:47%;top:22%}
+.war-defender{position:absolute;bottom:13%;left:42%;width:clamp(30px,4vw,58px);height:clamp(85px,15vh,150px);opacity:0;filter:drop-shadow(0 0 10px rgba(118,231,226,.4))}
+.war-defender:before{content:'';position:absolute;left:30%;top:0;width:40%;height:18%;border-radius:40% 40% 25% 25%;background:linear-gradient(90deg,#16252a,#b6d4cb,#16252a)}
+.war-defender:after{content:'';position:absolute;left:14%;top:20%;width:72%;height:43%;background:linear-gradient(90deg,#0b161b,#6b8880,#0b161b);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.war-defender i{position:absolute;left:45%;top:28%;z-index:2;width:10%;aspect-ratio:1;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.war-caption{position:absolute;z-index:3;left:5.5vw;top:19%;font:9px/1.8 var(--mono);letter-spacing:.18em;color:#a6b7b2;opacity:0}
+.war-caption b{display:block;font:700 clamp(27px,5vw,66px)/.98 var(--sans);letter-spacing:-.075em;color:#f3f2ed;margin-top:10px}
+.war-caption b i{font-style:normal;color:var(--lime)}
+.war-blast{position:absolute;left:55%;top:42%;width:20vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(200,255,66,.8),rgba(118,231,226,.2) 24%,transparent 68%);opacity:0;transform:scale(.2)}
+@media(max-width:800px){.war-city{height:48%;bottom:8%}.war-titan{right:7%;height:34vh;width:22vw;bottom:12%}.war-caption{top:15%;left:6vw}.war-caption b{max-width:70vw}.war-defender{left:24%}.war-drone{width:28px}.war-grid{height:55%}}
+
 </style>
 </head>
 <body class="loading">
@@ -72,7 +105,18 @@ section.content{padding:145px 5.5vw}.section-head{display:flex;justify-content:s
   <div class="intro-frames" aria-hidden="true">
     <div class="intro-frame frame-portal"><div class="frame-caption">SEQUENCE 01 / OPEN THE GATE<b>ENTER THE <i>UNKNOWN.</i></b></div><div class="intro-frame-number">01</div></div>
     <div class="intro-frame frame-crystal"><div class="frame-caption">SEQUENCE 02 / FORM IN MOTION<b>MATTER BECOMES <i>MEANING.</i></b></div><div class="intro-frame-number">02</div></div>
-    <div class="intro-frame frame-city"><div class="frame-caption">SEQUENCE 03 / BUILD A NEW WORLD<b>DESIGN THE <i>NEXT.</i></b></div><div class="intro-frame-number">03</div></div>
+    <div class="intro-frame frame-city"><div class="frame-caption">SEQUENCE 03 / BUILD A NEW WORLD<b>DESIGN THE <i>NEXT.</i></b></div><div class="intro-frame-number">03</div></div> 
+    <div class="intro-frame frame-warcity">
+      <div class="war-sky"><div class="war-sun"></div><div class="war-grid"></div>
+        <div class="war-city"><i class="war-tower" style="--h:22%"></i><i class="war-tower" style="--h:59%"></i><i class="war-tower" style="--h:38%"></i><i class="war-tower" style="--h:75%"></i><i class="war-tower" style="--h:54%"></i><i class="war-tower" style="--h:33%"></i><i class="war-tower" style="--h:70%"></i><i class="war-tower" style="--h:49%"></i><i class="war-tower" style="--h:28%"></i><i class="war-tower" style="--h:65%"></i><i class="war-tower" style="--h:44%"></i><i class="war-tower" style="--h:23%"></i><i class="war-tower" style="--h:60%"></i><i class="war-tower" style="--h:39%"></i><i class="war-tower" style="--h:76%"></i><i class="war-tower" style="--h:55%"></i><i class="war-tower" style="--h:34%"></i><i class="war-tower" style="--h:71%"></i><i class="war-tower" style="--h:50%"></i></div>
+        <div class="war-titan"><span class="war-titan-core"></span><i class="war-titan-limb left"></i><i class="war-titan-limb right"></i><i class="war-titan-leg left"></i><i class="war-titan-leg right"></i></div>
+        <div class="war-drone d1"></div><div class="war-drone d2"></div><div class="war-drone d3"></div>
+        <div class="war-defender"><i></i></div><div class="war-defender" style="left:33%;transform:scale(.78);"><i></i></div><div class="war-defender" style="left:54%;transform:scale(.88);"><i></i></div>
+        <div class="war-blast"></div>
+      </div>
+      <div class="war-caption">SEQUENCE 04 / THE MACHINE UPRISING<b>ONE CITY.<br><i>THOUSAND WORLDS.</i></b></div>
+      <div class="intro-frame-number">04</div>
+    </div>
   </div>
   <canvas id="intro-scene"></canvas>
 <div class="intro-character-glow"></div><div class="intro-scan"></div><div class="intro-beam"></div><div class="intro-final-flash"></div>
@@ -112,40 +156,57 @@ section.content{padding:145px 5.5vw}.section-head{display:flex;justify-content:s
 (()=>{'use strict';
 const $=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const intro=$('#cinematic-intro'),bar=$('#loader-bar'),pct=$('#load-percent'),phase=$('#intro-phase'),skip=$('#intro-skip');let introDone=false,introStart=performance.now();
-const phases=[['BOOTING CREATIVE CORE',0],['MAPPING NEW DIMENSIONS',22],['SYNCHRONIZING WORLDS',48],['RENDERING THE IMPOSSIBLE',73],['WELCOME TO NØVA',94]];
+const phases=[['BOOTING CREATIVE CORE',0],['MAPPING NEW DIMENSIONS',17],['SYNCHRONIZING WORLDS',32],['RAISING THE NEON CITY',51],['MACHINE UPRISING DETECTED',68],['WELCOME TO NØVA',94]];
 function finishIntro(){if(introDone)return;introDone=true;intro.classList.add('exit');document.body.classList.remove('loading');if(window.gsap&&!reduced)gsap.from('.hero-copy>*',{y:35,opacity:0,duration:1.15,stagger:.14,ease:'power4.out',delay:.15});}
 skip.addEventListener('click',finishIntro);
 if(window.gsap&&!reduced){
  const introTL=gsap.timeline();
- introTL.to('.intro-frame:nth-child(1)',{opacity:1,scale:1,duration:1.1},0)
- .to('.intro-pretitle',{opacity:1,y:0,duration:.55},.25)
- .to('.intro-mark',{opacity:1,scale:1,duration:.85,ease:'expo.out'},.45)
- .to('.intro-statement',{opacity:1,y:0,duration:.65},.8)
- .to('.intro-center',{opacity:0,y:-35,scale:.92,filter:'blur(8px)',duration:.55},2.05)
- .to('.intro-frame:nth-child(1)',{opacity:0,scale:1.14,duration:.65},2.1)
- .to('.intro-frame:nth-child(2)',{opacity:1,scale:1,duration:.75},2.35)
- .to('.intro-console',{opacity:1,y:0,duration:.65},2.45)
- .from('.console-lines span:nth-child(even)',{opacity:0,x:-12,stagger:.12,duration:.24},2.7)
- .to('.intro-equation',{opacity:1,y:0,duration:.55},4.15)
- .to('.intro-orbit-label',{opacity:1,duration:.5},4.55)
- .to('.intro-character-glow',{opacity:1,duration:.8},4.6)
- .to('.intro-beam',{opacity:.8,top:'100%',duration:1.1},4.75)
- .to('.intro-frame:nth-child(2)',{opacity:0,scale:1.12,duration:.65},5.05)
- .to('.intro-frame:nth-child(3)',{opacity:1,scale:1,duration:.8},5.3)
- .to('.intro-console',{opacity:0,x:-35,duration:.45},5.45)
- .to('.intro-equation',{opacity:0,y:18,duration:.4},5.55)
- .to('.intro-orbit-label',{opacity:0,duration:.3},6.3)
- .to('.intro-frame:nth-child(3)',{opacity:0,scale:1.14,duration:.65},7.05)
- .to('.intro-character-glow',{opacity:0,duration:.4},7.1)
- .to('.intro-final-flash',{opacity:.85,duration:.12},7.55)
- .to('.intro-final-flash',{opacity:0,duration:.55},7.68)
- .to('.intro-center',{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.01},7.75)
- .to('.intro-pretitle',{opacity:1,y:0,duration:.4},7.78)
- .to('.intro-mark',{opacity:1,scale:1,duration:.8,ease:'back.out(1.4)'},7.82)
- .to('.intro-line',{width:'78%',duration:.55},8.15)
- .to('.intro-statement',{opacity:1,y:0,duration:.5},8.3);
+ introTL.to('.intro-frame:nth-child(1)',{opacity:1,scale:1,duration:1.25},0)
+ .to('.intro-pretitle',{opacity:1,y:0,duration:.6},.25)
+ .to('.intro-mark',{opacity:1,scale:1,duration:1,ease:'expo.out'},.5)
+ .to('.intro-statement',{opacity:1,y:0,duration:.7},1)
+ .to('.intro-center',{opacity:0,y:-35,scale:.92,filter:'blur(8px)',duration:.65},2.65)
+ .to('.intro-frame:nth-child(1)',{opacity:0,scale:1.14,duration:.8},2.7)
+ .to('.intro-frame:nth-child(2)',{opacity:1,scale:1,duration:1},3)
+ .to('.intro-console',{opacity:1,y:0,duration:.8},3.15)
+ .from('.console-lines span:nth-child(even)',{opacity:0,x:-12,stagger:.15,duration:.3},3.5)
+ .to('.intro-equation',{opacity:1,y:0,duration:.65},5.15)
+ .to('.intro-orbit-label',{opacity:1,duration:.6},5.55)
+ .to('.intro-character-glow',{opacity:1,duration:.9},5.6)
+ .to('.intro-beam',{opacity:.8,top:'100%',duration:1.3},5.8)
+ .to('.intro-frame:nth-child(2)',{opacity:0,scale:1.12,duration:.8},6.25)
+ .to('.intro-frame:nth-child(3)',{opacity:1,scale:1,duration:1.1},6.55)
+ .to('.intro-console',{opacity:0,x:-35,duration:.55},6.7)
+ .to('.intro-equation',{opacity:0,y:18,duration:.5},6.85)
+ .to('.intro-orbit-label',{opacity:0,duration:.4},7.3)
+ .to('.intro-frame:nth-child(3)',{opacity:0,scale:1.12,duration:.8},9.2)
+ .to('.intro-frame:nth-child(4)',{opacity:1,scale:1,duration:1.1},9.45)
+ .to('.war-city',{className:'war-city war-city-rise',duration:.1},9.65)
+ .to('.war-sun',{opacity:1,scale:1.1,duration:1.5},9.8)
+ .to('.war-caption',{opacity:1,y:0,duration:.9},10.1)
+ .to('.war-titan',{opacity:1,y:0,scale:1,duration:1.4,ease:'power3.out'},10.7)
+ .to('.war-drone',{opacity:1,stagger:.25,duration:.5},11.1)
+ .to('.war-defender',{opacity:1,y:-12,stagger:.35,duration:.7},11.65)
+ .to('.war-titan-limb.left',{rotation:25,duration:1.1,yoyo:true,repeat:1},12.2)
+ .to('.war-titan-limb.right',{rotation:-32,duration:1,yoyo:true,repeat:1},12.5)
+ .to('.war-drone.d1',{x:'34vw',y:'-8vh',duration:2.2,ease:'power1.inOut'},12.3)
+ .to('.war-drone.d2',{x:'-28vw',y:'14vh',duration:2.4,ease:'power1.inOut'},12.45)
+ .to('.war-drone.d3',{x:'-12vw',y:'28vh',duration:2,duration:2},12.6)
+ .to('.war-blast',{opacity:.9,scale:2.4,duration:.45},13.2)
+ .to('.war-blast',{opacity:0,scale:3.8,duration:.9},13.65)
+ .to('.war-titan-core',{scale:1.9,opacity:.45,duration:.45,yoyo:true,repeat:3},13.5)
+ .to('.war-caption',{opacity:0,y:-18,duration:.5},15.35)
+ .to('.intro-frame:nth-child(4)',{opacity:0,scale:1.16,duration:1},16.1)
+ .to('.intro-character-glow',{opacity:0,duration:.5},16.25)
+ .to('.intro-final-flash',{opacity:.85,duration:.14},17.15)
+ .to('.intro-final-flash',{opacity:0,duration:.7},17.3)
+ .to('.intro-center',{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.01},17.45)
+ .to('.intro-pretitle',{opacity:1,y:0,duration:.45},17.5)
+ .to('.intro-mark',{opacity:1,scale:1,duration:.85,ease:'back.out(1.4)'},17.55)
+ .to('.intro-line',{width:'78%',duration:.6},17.95)
+ .to('.intro-statement',{opacity:1,y:0,duration:.55},18.1);
 }
-function introProgress(now){if(introDone)return;const elapsed=now-introStart,p=Math.min(100,elapsed/9200*100);bar.style.width=p+'%';pct.textContent=Math.floor(p).toString().padStart(2,'0')+'%';for(const item of phases)if(p>=item[1])phase.textContent=item[0];if(p>=100){finishIntro();return}requestAnimationFrame(introProgress)}requestAnimationFrame(introProgress);
+function introProgress(now){if(introDone)return;const elapsed=now-introStart,p=Math.min(100,elapsed/19000*100);bar.style.width=p+'%';pct.textContent=Math.floor(p).toString().padStart(2,'0')+'%';for(const item of phases)if(p>=item[1])phase.textContent=item[0];if(p>=100){finishIntro();return}requestAnimationFrame(introProgress)}requestAnimationFrame(introProgress);
 const scrollBar=$('#scroll-progress'),scrollValue=$('#scroll-value');let scrollTick=false;function updateScrollUI(){const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(1,scrollY/max):0;scrollBar.style.transform='scaleX('+p+')';scrollValue.textContent=Math.round(p*100).toString().padStart(2,'0');scrollTick=false}addEventListener('scroll',()=>{if(!scrollTick){requestAnimationFrame(updateScrollUI);scrollTick=true}},{passive:true});updateScrollUI();
 $('#menu-btn').addEventListener('click',()=>{$('#nav').classList.toggle('open');$('#menu-btn').textContent=$('#nav').classList.contains('open')?'CLOSE ×':'MENU +'});
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
@@ -176,6 +237,21 @@ function introRender(){requestAnimationFrame(introRender);const t=(performance.n
 const canvas=$('#scene');if(window.THREE&&canvas){const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,0,7.1);
 const group=new THREE.Group();scene.add(group);group.scale.setScalar(1.12);
+// NØVA guardian android: polished graphite armor and a signature green reactor.
+const guardian=new THREE.Group();guardian.position.set(2.45,-.42,.45);guardian.scale.setScalar(.92);group.add(guardian);
+const gArmor=new THREE.MeshPhysicalMaterial({color:0x718b82,metalness:.82,roughness:.2,clearcoat:1,clearcoatRoughness:.08});
+const gDark=new THREE.MeshPhysicalMaterial({color:0x10191b,metalness:.72,roughness:.24,clearcoat:.8});
+const gGlow=new THREE.MeshBasicMaterial({color:0xc8ff42});
+const gHead=new THREE.Mesh(new THREE.SphereGeometry(.34,28,20),gArmor);gHead.scale.set(1,.94,.85);gHead.position.y=1.13;guardian.add(gHead);
+const gFace=new THREE.Mesh(new THREE.BoxGeometry(.42,.105,.1),gDark);gFace.position.set(0,1.12,.285);guardian.add(gFace);
+for(let n=0;n<2;n++){const gEye=new THREE.Mesh(new THREE.SphereGeometry(.035,12,10),gGlow);gEye.position.set(n?-.105:.105,0,.06);gFace.add(gEye)}
+const gTorso=new THREE.Mesh(new THREE.CapsuleGeometry(.31,.56,5,14),gDark);gTorso.position.y=.35;guardian.add(gTorso);
+const gChest=new THREE.Mesh(new THREE.TorusGeometry(.145,.035,10,36),gGlow);gChest.position.set(0,.48,.292);guardian.add(gChest);
+const gCore=new THREE.Mesh(new THREE.SphereGeometry(.105,24,18),gGlow);gCore.position.set(0,.48,.3);guardian.add(gCore);
+const gShoulders=[];
+for(const side of [-1,1]){const shoulder=new THREE.Group();shoulder.position.set(side*.37,.68,0);guardian.add(shoulder);const cap=new THREE.Mesh(new THREE.SphereGeometry(.16,18,14),gArmor);cap.scale.set(1,.82,1);shoulder.add(cap);const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.43,4,10),gArmor);arm.position.y=-.31;arm.rotation.z=side*.12;shoulder.add(arm);const fist=new THREE.Mesh(new THREE.BoxGeometry(.17,.18,.2),gDark);fist.position.y=-.58;shoulder.add(fist);gShoulders.push(shoulder)}
+for(const side of [-1,1]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.48,4,10),gArmor);leg.position.set(side*.16,-.35,0);guardian.add(leg);const boot=new THREE.Mesh(new THREE.BoxGeometry(.22,.14,.34),gDark);boot.position.set(side*.16,-.67,.06);guardian.add(boot)}
+const gHalo=new THREE.Mesh(new THREE.TorusGeometry(.62,.012,8,80),new THREE.MeshBasicMaterial({color:0x76e7e2,transparent:true,opacity:.45}));gHalo.position.y=.48;gHalo.rotation.x=1.1;guardian.add(gHalo);
 const geo=new THREE.TorusKnotGeometry(1.42,.43,240,32,2,5);const mat=new THREE.MeshPhysicalMaterial({color:0xbfff4b,metalness:.78,roughness:.19,clearcoat:1,clearcoatRoughness:.08,wireframe:false});const knot=new THREE.Mesh(geo,mat);group.add(knot);
 const wire=new THREE.Mesh(new THREE.TorusKnotGeometry(1.47,.012,220,8,2,5),new THREE.MeshBasicMaterial({color:0xe6ffb2,transparent:true,opacity:.45}));group.add(wire);
 const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(2.15,2),new THREE.MeshBasicMaterial({color:0x8fae51,wireframe:true,transparent:true,opacity:.11}));group.add(shell);
@@ -191,7 +267,7 @@ const pCount=1800,positions=new Float32Array(pCount*3);for(let i=0;i<pCount;i++)
 scene.add(new THREE.AmbientLight(0xffffff,.65));const key=new THREE.PointLight(0xd5ff84,35,20);key.position.set(3,3,4);scene.add(key);const blue=new THREE.PointLight(0x4b9ba0,18,18);blue.position.set(-4,-2,1);scene.add(blue);
 let tx=0,ty=0;canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*.65;ty=((e.clientY-r.top)/r.height-.5)*.5});let clock=new THREE.Clock();
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}addEventListener('resize',resize);
-function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();group.rotation.y+=(ty*.55+group.rotation.y*-1)*.018;group.rotation.x+=(tx*.55+group.rotation.x*-1)*.018;group.rotation.z=t*.09;knot.rotation.y=t*.12;knot.rotation.x=Math.sin(t*.32)*.16;wire.rotation.y=-t*.1;wire.rotation.x=Math.cos(t*.25)*.12;shell.rotation.x=-t*.035;shell.rotation.y=t*.05;orbitA.rotation.z=t*.12;orbitB.rotation.x+=.0018;orbitB.rotation.y-=.0011;core.scale.setScalar(1+Math.sin(t*2.1)*.075);core.rotation.y=-t*.3;crystals.forEach((m,i)=>{const d=m.userData,a=d.a+t*d.speed;m.position.set(Math.cos(a)*d.r,Math.sin(a*1.7)*1.5+Math.sin(t*.7+d.offset)*.22,Math.sin(a)*d.r*.6);m.rotation.x=t*(.25+i*.025);m.rotation.y=-t*(.32+i*.02)});satelliteRing.rotation.y=t*.28;satelliteRing.rotation.x=Math.sin(t*.23)*.2;particles.rotation.y=t*.018;particles.rotation.x=Math.sin(t*.1)*.04;dust.rotation.y=-t*.009;dust.rotation.x=t*.004;outerCage.rotation.y=-t*.025;outerCage.rotation.z=t*.018;key.position.x=Math.sin(t*.6)*4;key.position.z=Math.cos(t*.6)*4;blue.position.y=Math.sin(t*.45)*3;renderer.render(scene,camera)}animate();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();guardian.position.y=-.42+Math.sin(t*1.35)*.055;guardian.rotation.y=Math.sin(t*.7)*.1;gHead.rotation.y=Math.sin(t*1.05)*.12;gShoulders[0].rotation.z=Math.sin(t*1.4)*.06;gShoulders[1].rotation.z=-Math.sin(t*1.4)*.06;gCore.scale.setScalar(1+Math.sin(t*3.2)*.16);gHalo.rotation.z=t*.35;group.rotation.y+=(ty*.55+group.rotation.y*-1)*.018;group.rotation.x+=(tx*.55+group.rotation.x*-1)*.018;group.rotation.z=t*.09;knot.rotation.y=t*.12;knot.rotation.x=Math.sin(t*.32)*.16;wire.rotation.y=-t*.1;wire.rotation.x=Math.cos(t*.25)*.12;shell.rotation.x=-t*.035;shell.rotation.y=t*.05;orbitA.rotation.z=t*.12;orbitB.rotation.x+=.0018;orbitB.rotation.y-=.0011;core.scale.setScalar(1+Math.sin(t*2.1)*.075);core.rotation.y=-t*.3;crystals.forEach((m,i)=>{const d=m.userData,a=d.a+t*d.speed;m.position.set(Math.cos(a)*d.r,Math.sin(a*1.7)*1.5+Math.sin(t*.7+d.offset)*.22,Math.sin(a)*d.r*.6);m.rotation.x=t*(.25+i*.025);m.rotation.y=-t*(.32+i*.02)});satelliteRing.rotation.y=t*.28;satelliteRing.rotation.x=Math.sin(t*.23)*.2;particles.rotation.y=t*.018;particles.rotation.x=Math.sin(t*.1)*.04;dust.rotation.y=-t*.009;dust.rotation.x=t*.004;outerCage.rotation.y=-t*.025;outerCage.rotation.z=t*.018;key.position.x=Math.sin(t*.6)*4;key.position.z=Math.cos(t*.6)*4;blue.position.y=Math.sin(t*.45)*3;renderer.render(scene,camera)}animate();
 }else{canvas.style.background='radial-gradient(circle,#283b18,transparent 65%)'}
 })();
 </script>
