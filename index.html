@@ -105,6 +105,57 @@ section.content{padding:145px 5.5vw}.section-head{display:flex;justify-content:s
 #intro-scene-03 .frame-caption{opacity:1}
 @media(prefers-reduced-motion:reduce){#intro-scene-03{opacity:1!important;transform:none!important}}
 
+
+/* VISIBILITY FIX + 40s / ten cinematic chapters */
+.intro-frames{z-index:2}
+#intro-scene{z-index:1}
+.intro-frame{z-index:1}
+#intro-scene-03,#intro-scene-04,#intro-scene-05,#intro-scene-06,#intro-scene-07,#intro-scene-08,#intro-scene-09,#intro-scene-10{z-index:2}
+.frame-android:before{background:radial-gradient(ellipse at 72% 48%,rgba(118,231,226,.24),transparent 34%),linear-gradient(135deg,#071014,#0b1518 52%,#050607)}
+.frame-neural:before{background:radial-gradient(circle at 70% 48%,rgba(200,255,66,.26),transparent 24%),repeating-radial-gradient(circle at 70% 48%,transparent 0 32px,rgba(118,231,226,.24) 33px 34px,transparent 35px 57px),linear-gradient(135deg,#071014,#0b1015)}
+.frame-drones:before{background:radial-gradient(ellipse at 50% 50%,rgba(118,231,226,.16),transparent 42%),repeating-linear-gradient(115deg,transparent 0 9%,rgba(200,255,66,.12) 9.1% 9.25%,transparent 9.4% 18%),linear-gradient(#080d12,#10191d)}
+.frame-aftermath:before{background:radial-gradient(ellipse at 68% 58%,rgba(200,255,66,.2),transparent 24%),linear-gradient(155deg,transparent 35%,rgba(118,231,226,.18) 35.2%,transparent 36%),linear-gradient(25deg,transparent 62%,rgba(200,255,66,.14) 62.2%,transparent 63%),linear-gradient(#080b0e,#111719)}
+.frame-core:before{background:radial-gradient(circle at 70% 48%,rgba(200,255,66,.26),transparent 14%),repeating-radial-gradient(circle at 70% 48%,transparent 0 42px,rgba(200,255,66,.2) 43px 44px,transparent 45px 70px),linear-gradient(120deg,#050607,#101914)}
+.frame-final:before{background:radial-gradient(ellipse at 70% 50%,rgba(200,255,66,.3),transparent 35%),conic-gradient(from 90deg at 70% 50%,transparent,#76e7e2,transparent,#c8ff42,transparent);animation:introPortal 12s linear infinite}
+.intro-android{position:absolute;z-index:4;right:17%;top:12%;height:76%;width:clamp(150px,22vw,310px);opacity:0;transform:translateY(45px) scale(.82);filter:drop-shadow(0 0 28px rgba(118,231,226,.25))}
+.android-aura{position:absolute;inset:4% -20%;border-radius:50%;background:radial-gradient(ellipse,rgba(118,231,226,.28),transparent 68%);filter:blur(18px);opacity:0}
+.android-halo{position:absolute;left:5%;top:21%;width:90%;height:42%;border:1px solid rgba(200,255,66,.6);border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 24px rgba(200,255,66,.14)}
+.android-head{position:absolute;z-index:3;left:31%;top:9%;width:38%;height:19%;border-radius:35% 35% 28% 28%;background:linear-gradient(110deg,#b5d2c9,#243b3c 48%,#101a1d);border:1px solid rgba(200,255,66,.55);box-shadow:inset -9px -7px 16px #071014,0 0 18px rgba(118,231,226,.18)}
+.android-head:before{content:'';position:absolute;left:12%;right:12%;top:42%;height:22%;background:#071014;border-radius:8px}
+.android-head i{position:absolute;z-index:2;left:26%;right:26%;top:49%;height:5px;background:var(--lime);box-shadow:0 0 12px 3px rgba(200,255,66,.8)}
+.android-antenna{position:absolute;left:49%;top:3%;height:9%;width:2px;background:#a8c6bd}
+.android-antenna:after{content:'';position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 15px var(--lime)}
+.android-neck{position:absolute;left:44%;top:26%;width:12%;height:6%;background:#253c3d}
+.android-body{position:absolute;left:23%;top:29%;width:54%;height:36%;clip-path:polygon(18% 0,82% 0,100% 18%,86% 100%,14% 100%,0 18%);background:linear-gradient(100deg,#152629,#8aa69b 45%,#142326 75%);border:1px solid rgba(118,231,226,.45);box-shadow:inset 0 0 22px #071014}
+.android-body i{position:absolute;left:39%;top:30%;width:22%;aspect-ratio:1;border-radius:50%;background:var(--lime);box-shadow:0 0 12px 5px rgba(200,255,66,.85),0 0 42px 14px rgba(200,255,66,.4)}
+.android-body b{position:absolute;left:18%;right:18%;bottom:13%;height:2px;background:rgba(118,231,226,.65)}
+.android-arm{position:absolute;top:32%;width:17%;height:37%;border-radius:14px;background:linear-gradient(90deg,#172629,#78948b,#142326);transform-origin:top center;border:1px solid rgba(118,231,226,.4)}
+.android-arm:after{content:'';position:absolute;bottom:-12%;left:15%;width:70%;height:22%;border-radius:7px;background:#829c92}
+.android-arm-left{left:9%;transform:rotate(9deg)}.android-arm-right{right:9%;transform:rotate(-9deg)}
+.android-arm i{position:absolute;bottom:25%;left:15%;width:70%;height:7px;background:#0b1416}
+.android-leg{position:absolute;top:63%;width:19%;height:30%;background:linear-gradient(90deg,#172629,#78948b,#101c1e);border-radius:8px 8px 14px 14px}
+.android-leg-left{left:29%;transform:skew(-4deg)}.android-leg-right{right:29%;transform:skew(4deg)}
+.drone-pack{position:absolute;z-index:3;inset:12% 12%;display:flex;align-items:center;justify-content:space-around;transform:rotate(-8deg)}
+.drone-pack i{display:block;width:clamp(22px,4vw,54px);aspect-ratio:1;border:2px solid rgba(118,231,226,.8);border-radius:30% 50%;background:radial-gradient(circle,var(--lime) 0 12%,#152b2e 20% 55%,transparent 60%);box-shadow:0 0 22px rgba(118,231,226,.4);opacity:0;transform:translateY(45px)}
+.drone-pack i:nth-child(even){align-self:flex-start;margin-top:8%}.drone-pack i:nth-child(3n){align-self:flex-end;margin-bottom:10%}
+.core-orb{position:absolute;z-index:3;left:58%;top:18%;width:min(28vw,360px);aspect-ratio:1;border-radius:50%;opacity:0;transform:scale(.2);background:radial-gradient(circle at 36% 32%,#f4ffd5,#c8ff42 12%,rgba(118,231,226,.42) 28%,rgba(200,255,66,.12) 48%,transparent 70%);box-shadow:0 0 80px rgba(200,255,66,.24)}
+.hero-android{position:absolute;z-index:5;right:7%;top:15%;width:clamp(115px,17vw,220px);height:74%;filter:drop-shadow(0 0 22px rgba(118,231,226,.22));animation:heroBotFloat 4.8s ease-in-out infinite;pointer-events:none}
+.hero-android-halo{position:absolute;left:-12%;right:-12%;top:25%;height:42%;border:1px solid rgba(200,255,66,.38);border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 25px rgba(200,255,66,.12)}
+.hero-android-head{position:absolute;left:30%;top:10%;width:40%;height:17%;border-radius:35%;background:linear-gradient(110deg,#b4cfc4,#263d3b 50%,#0d1819);border:1px solid rgba(200,255,66,.55)}
+.hero-android-head:after{content:'';position:absolute;left:18%;right:18%;top:48%;height:5px;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.hero-android-antenna{position:absolute;left:49%;top:3%;height:9%;width:2px;background:#9ab6ab}
+.hero-android-antenna:after{content:'';position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 13px var(--lime)}
+.hero-android-neck{position:absolute;left:43%;top:26%;width:14%;height:6%;background:#283c3b}
+.hero-android-torso{position:absolute;left:20%;top:30%;width:60%;height:36%;clip-path:polygon(16% 0,84% 0,100% 15%,85% 100%,15% 100%,0 15%);background:linear-gradient(100deg,#172729,#8ca79c 46%,#152426);border:1px solid rgba(118,231,226,.5)}
+.hero-android-torso i{position:absolute;left:38%;top:28%;width:24%;aspect-ratio:1;border-radius:50%;background:var(--lime);box-shadow:0 0 12px 5px rgba(200,255,66,.8),0 0 38px 12px rgba(200,255,66,.38)}
+.hero-android-arm{position:absolute;top:32%;width:17%;height:35%;border-radius:12px;background:linear-gradient(90deg,#172729,#8ca79c,#142426);border:1px solid rgba(118,231,226,.4);transform-origin:top}
+.hero-android-arm.left{left:5%;transform:rotate(10deg)}.hero-android-arm.right{right:5%;transform:rotate(-10deg)}
+.hero-android-leg{position:absolute;top:65%;width:20%;height:29%;border-radius:7px;background:linear-gradient(90deg,#142326,#78958b,#111d1e)}
+.hero-android-leg.left{left:29%}.hero-android-leg.right{right:29%}
+@keyframes heroBotFloat{50%{transform:translateY(-10px)}}
+@media(max-width:800px){.intro-android{right:3%;top:25%;height:56%;width:42vw;opacity:.95}.frame-caption{max-width:65vw}.hero-android{right:8%;top:14%;width:30vw;height:55%;opacity:1}.hero-art-shell #scene{opacity:.45}.hero-art-shell{top:45%;height:50%}}
+@media(prefers-reduced-motion:reduce){.hero-android{animation:none}.frame-final:before{animation:none}}
+
 </style>
 </head>
 <body class="loading">
@@ -124,6 +175,15 @@ section.content{padding:145px 5.5vw}.section-head{display:flex;justify-content:s
       <div class="war-caption">SEQUENCE 04 / THE MACHINE UPRISING<b>ONE CITY.<br><i>THOUSAND WORLDS.</i></b></div>
       <div class="intro-frame-number">04</div>
     </div>
+    <div id="intro-scene-05" class="intro-frame frame-android">
+      <div class="intro-android" aria-hidden="true"><div class="android-aura"></div><div class="android-halo"></div><div class="android-antenna"></div><div class="android-head"><i></i><b></b></div><div class="android-neck"></div><div class="android-body"><i></i><b></b></div><div class="android-arm android-arm-left"><i></i><b></b></div><div class="android-arm android-arm-right"><i></i><b></b></div><div class="android-leg android-leg-left"></div><div class="android-leg android-leg-right"></div></div>
+      <div class="frame-caption">SEQUENCE 05 / THE GUARDIAN AWAKENS<b>MEET YOUR <i>ALLY.</i></b></div><div class="intro-frame-number">05</div>
+    </div>
+    <div id="intro-scene-06" class="intro-frame frame-neural"><div class="frame-caption">SEQUENCE 06 / THE LIVING NETWORK<b>INTELLIGENCE IN <i>MOTION.</i></b></div><div class="intro-frame-number">06</div></div>
+    <div id="intro-scene-07" class="intro-frame frame-drones"><div class="drone-pack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="frame-caption">SEQUENCE 07 / SIGNALS IN THE SKY<b>THE SWARM IS <i>COMING.</i></b></div><div class="intro-frame-number">07</div></div>
+    <div id="intro-scene-08" class="intro-frame frame-aftermath"><div class="frame-caption">SEQUENCE 08 / THE FINAL DEFENCE<b>WE DO NOT <i>BACK DOWN.</i></b></div><div class="intro-frame-number">08</div></div>
+    <div id="intro-scene-09" class="intro-frame frame-core"><div class="core-orb"></div><div class="frame-caption">SEQUENCE 09 / IGNITE THE CORE<b>POWER THE <i>IMPOSSIBLE.</i></b></div><div class="intro-frame-number">09</div></div>
+    <div id="intro-scene-10" class="intro-frame frame-final"><div class="frame-caption">SEQUENCE 10 / A NEW ERA BEGINS<b>THIS IS <i>NØVA.</i></b></div><div class="intro-frame-number">10</div></div>
   </div>
   <canvas id="intro-scene"></canvas>
 <div class="intro-character-glow"></div><div class="intro-scan"></div><div class="intro-beam"></div><div class="intro-final-flash"></div>
@@ -150,7 +210,7 @@ section.content{padding:145px 5.5vw}.section-head{display:flex;justify-content:s
 <div id="scroll-progress"></div><div class="scroll-rail"><span>SCROLL SYSTEM</span><i></i><b id="scroll-value">00</b></div><div class="noise"></div>
 <header><a class="brand magnetic" href="#top">NØVA<sup>®</sup></a><nav class="nav" id="nav"><a href="#about">О нас</a><a href="#services">Экспертиза</a><a href="#work">Избранное</a><a href="#contact">Контакт</a></nav><div class="nav-right"><span class="status"><i></i> AVAILABLE FOR SELECT PROJECTS</span><button class="menu-btn" id="menu-btn">MENU +</button></div></header>
 <main id="top">
-<section class="hero"><div class="hero-grid"></div><div class="hero-copy"><div class="eyebrow">Independent creative universe · 2026</div><h1>WE MAKE<br><span class="outline">FUTURE</span><br><span class="lime">FEEL.</span></h1><p class="hero-desc">Мы превращаем смелые идеи в цифровые миры. Стратегия, дизайн и технологии — на стыке воображения и реальности.</p><div class="hero-actions"><a class="btn magnetic" href="#work">Исследовать мир <span class="arrow">↗</span></a><a class="text-link" href="#about">Наша философия</a></div></div><div class="hero-art-shell" aria-hidden="true"><div class="art-topline"><span>FIG. 001 — SYNTHETIC MATTER</span><span class="live-dot">● LIVE RENDER</span></div><div class="art-crosshair cross-a"></div><div class="art-crosshair cross-b"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div><div class="art-halo"></div><canvas id="scene" aria-label="Интерактивная трёхмерная абстрактная скульптура"></canvas><div class="art-ring-label label-a">FORM / 01</div><div class="art-ring-label label-b">MATTER / 02</div><div class="art-coords">X 04.882<br>Y 09.201<br>Z ∞</div><div class="art-bottomline"><span>ENGINEERED IMAGINATION</span><span>ROTATE / EXPLORE</span></div><div class="art-side-index">NØVA — 001</div></div><div class="hero-meta"><div class="scroll-cue">SCROLL TO EXPLORE</div><div class="coordinates">51°10' N — 71°26' E<br>BUILT FOR WHAT'S NEXT</div></div></section>
+<section class="hero"><div class="hero-grid"></div><div class="hero-copy"><div class="eyebrow">Independent creative universe · 2026</div><h1>WE MAKE<br><span class="outline">FUTURE</span><br><span class="lime">FEEL.</span></h1><p class="hero-desc">Мы превращаем смелые идеи в цифровые миры. Стратегия, дизайн и технологии — на стыке воображения и реальности.</p><div class="hero-actions"><a class="btn magnetic" href="#work">Исследовать мир <span class="arrow">↗</span></a><a class="text-link" href="#about">Наша философия</a></div></div><div class="hero-art-shell" aria-hidden="true"><div class="art-topline"><span>FIG. 001 — SYNTHETIC MATTER</span><span class="live-dot">● LIVE RENDER</span></div><div class="art-crosshair cross-a"></div><div class="art-crosshair cross-b"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div><div class="art-halo"></div><canvas id="scene" aria-label="Интерактивная трёхмерная абстрактная скульптура"></canvas><div class="hero-android" aria-hidden="true"><div class="hero-android-halo"></div><div class="hero-android-antenna"></div><div class="hero-android-head"><i></i></div><div class="hero-android-neck"></div><div class="hero-android-torso"><i></i></div><div class="hero-android-arm left"></div><div class="hero-android-arm right"></div><div class="hero-android-leg left"></div><div class="hero-android-leg right"></div></div><div class="art-ring-label label-a">FORM / 01</div><div class="art-ring-label label-b">MATTER / 02</div><div class="art-coords">X 04.882<br>Y 09.201<br>Z ∞</div><div class="art-bottomline"><span>ENGINEERED IMAGINATION</span><span>ROTATE / EXPLORE</span></div><div class="art-side-index">NØVA — 001</div></div><div class="hero-meta"><div class="scroll-cue">SCROLL TO EXPLORE</div><div class="coordinates">51°10' N — 71°26' E<br>BUILT FOR WHAT'S NEXT</div></div></section>
 <div class="marquee"><div class="marquee-track"><span>THINK BIGGER <b>✳</b> BUILD STRANGER <b>✳</b> STAY CURIOUS <b>✳</b> MAKE IT MATTER <b>✳</b> THINK BIGGER <b>✳</b> BUILD STRANGER <b>✳</b> STAY CURIOUS <b>✳</b> MAKE IT MATTER <b>✳</b></span><span>THINK BIGGER <b>✳</b> BUILD STRANGER <b>✳</b> STAY CURIOUS <b>✳</b> MAKE IT MATTER <b>✳</b> THINK BIGGER <b>✳</b> BUILD STRANGER <b>✳</b> STAY CURIOUS <b>✳</b> MAKE IT MATTER <b>✳</b></span></div></div>
 <section class="content" id="about"><div class="section-head reveal"><div><div class="kicker">01 / THE POINT OF VIEW</div><h2 class="section-title">Не следуем<br>за будущим. <em>Создаём его.</em></h2></div><p class="section-note">NØVA — независимая цифровая лаборатория для брендов, которые не готовы быть как все.</p></div><div class="services" id="services"><article class="service reveal"><span class="service-no">01 — STRATEGY</span><span class="service-arrow">↗</span><h3>Смысл прежде формы.</h3><p>Находим точку отличия, формируем позиционирование и превращаем амбиции в ясный план действий.</p></article><article class="service reveal"><span class="service-no">02 — DESIGN</span><span class="service-arrow">↗</span><h3>Эмоция в каждом пикселе.</h3><p>Создаём визуальные системы, цифровые продукты и интерфейсы, которые хочется исследовать.</p></article><article class="service reveal"><span class="service-no">03 — TECHNOLOGY</span><span class="service-arrow">↗</span><h3>Невозможное — это повод.</h3><p>Соединяем инженерную точность, интерактив и новые технологии в цельный опыт.</p></article></div></section>
 <section class="manifesto"><div class="manifesto-inner reveal"><div class="kicker">A SMALL MANIFESTO</div><h2>LESS<br>ORDINARY.<br>MORE <span style="color:#fff">ALIVE.</span></h2><p>Мир не нуждается в ещё одном одинаковом сайте. Он нуждается в ощущении, которое невозможно спутать.</p></div></section>
@@ -163,61 +223,69 @@ section.content{padding:145px 5.5vw}.section-head{display:flex;justify-content:s
 (()=>{'use strict';
 const $=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const intro=$('#cinematic-intro'),bar=$('#loader-bar'),pct=$('#load-percent'),phase=$('#intro-phase'),skip=$('#intro-skip');let introDone=false,introStart=performance.now();
-const phases=[['BOOTING CREATIVE CORE',0],['MAPPING NEW DIMENSIONS',17],['SYNCHRONIZING WORLDS',32],['RAISING THE NEON CITY',55],['MACHINE UPRISING DETECTED',72],['WELCOME TO NØVA',94]];
+const phases=[['OPENING THE GATE',0],['CRYSTAL MATRIX ONLINE',10],['BUILDING A NEW WORLD',20],['CITY UNDER ATTACK',30],['GUARDIAN UNIT DETECTED',40],['NEURAL NETWORK AWAKENING',50],['DRONE SWARM INBOUND',60],['THE LAST DEFENCE',70],['CORE REACTOR IGNITION',80],['WELCOME TO NØVA',90]];
 function finishIntro(){if(introDone)return;introDone=true;intro.classList.add('exit');document.body.classList.remove('loading');if(window.gsap&&!reduced)gsap.from('.hero-copy>*',{y:35,opacity:0,duration:1.15,stagger:.14,ease:'power4.out',delay:.15});}
 skip.addEventListener('click',finishIntro);
 if(window.gsap&&!reduced){
  const introTL=gsap.timeline();
- introTL.set('.intro-frame',{opacity:0,scale:1.08})
- .to('.intro-frame:nth-child(1)',{opacity:1,scale:1,duration:1.25},0)
- .to('.intro-pretitle',{opacity:1,y:0,duration:.6},.25)
- .to('.intro-mark',{opacity:1,scale:1,duration:1,ease:'expo.out'},.5)
- .to('.intro-statement',{opacity:1,y:0,duration:.7},1)
- .to('.intro-center',{opacity:0,y:-35,scale:.92,filter:'blur(8px)',duration:.65},2.65)
- .to('.intro-frame:nth-child(1)',{opacity:0,scale:1.14,duration:.8},2.7)
- .to('.intro-frame:nth-child(2)',{opacity:1,scale:1,duration:1},3)
- .to('.intro-console',{opacity:1,y:0,duration:.8},3.15)
- .from('.console-lines span:nth-child(even)',{opacity:0,x:-12,stagger:.15,duration:.3},3.5)
- .to('.intro-equation',{opacity:1,y:0,duration:.65},5.15)
- .to('.intro-orbit-label',{opacity:1,duration:.6},5.55)
- .to('.intro-character-glow',{opacity:1,duration:.9},5.6)
- .to('.intro-beam',{opacity:.8,top:'100%',duration:1.3},5.8)
- .to('.intro-frame:nth-child(2)',{opacity:0,scale:1.12,duration:.8},6.15)
- .to('#intro-scene-03',{opacity:1,scale:1,duration:1.15,ease:'power2.out'},6.45)
- .to('.intro-console',{opacity:0,x:-35,duration:.55},6.65)
- .to('.intro-equation',{opacity:0,y:18,duration:.5},6.8)
- .to('.intro-orbit-label',{opacity:0,duration:.4},7.2)
- .to('#intro-scene-03',{opacity:1,scale:1.025,duration:2.4,ease:'none'},7.6)
- .to('#intro-scene-03',{opacity:0,scale:1.12,duration:1.0},10.45)
- .to('#intro-scene-04',{opacity:1,scale:1,duration:1.1},10.75)
- .to('.war-city',{y:0,duration:2.4,ease:'power3.out'},10.9)
- .to('.war-sun',{opacity:1,scale:1.1,duration:1.5},11.1)
- .to('.war-caption',{opacity:1,y:0,duration:.9},11.35)
- .to('.war-titan',{opacity:1,y:0,scale:1,duration:1.4,ease:'power3.out'},11.95)
- .to('.war-drone',{opacity:1,stagger:.25,duration:.5},12.35)
- .to('.war-defender',{opacity:1,y:-12,stagger:.35,duration:.7},12.9)
- .to('.war-titan-limb.left',{rotation:25,duration:1.1,yoyo:true,repeat:1},13.45)
- .to('.war-titan-limb.right',{rotation:-32,duration:1,yoyo:true,repeat:1},13.75)
- .to('.war-drone.d1',{x:'34vw',y:'-8vh',duration:2.2,ease:'power1.inOut'},13.55)
- .to('.war-drone.d2',{x:'-28vw',y:'14vh',duration:2.4,ease:'power1.inOut'},13.7)
- .to('.war-drone.d3',{x:'-12vw',y:'28vh',duration:2,ease:'power1.inOut'},13.85)
- .to('.war-blast',{opacity:.9,scale:2.4,duration:.45},14.45)
- .to('.war-blast',{opacity:0,scale:3.8,duration:.9},14.9)
- .to('.war-titan-core',{scale:1.9,opacity:.45,duration:.45,yoyo:true,repeat:3},14.75)
- .to('.war-caption',{opacity:0,y:-18,duration:.5},16.6)
- .to('#intro-scene-04',{opacity:0,scale:1.16,duration:1},17.35)
- .to('.intro-character-glow',{opacity:0,duration:.5},17.5)
- .to('.intro-final-flash',{opacity:.85,duration:.14},18.4)
- .to('.intro-final-flash',{opacity:0,duration:.7},18.55)
- .to('.intro-center',{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.01},18.7)
- .to('.intro-pretitle',{opacity:1,y:0,duration:.45},18.75)
- .to('.intro-mark',{opacity:1,scale:1,duration:.85,ease:'back.out(1.4)'},18.8)
- .to('.intro-line',{width:'78%',duration:.6},19.2)
- .to('.intro-statement',{opacity:1,y:0,duration:.55},19.35);
+ const shots=[
+  ['.intro-frame:nth-child(1)',0],['.intro-frame:nth-child(2)',4],['#intro-scene-03',8],['#intro-scene-04',12],['#intro-scene-05',16],
+  ['#intro-scene-06',20],['#intro-scene-07',24],['#intro-scene-08',28],['#intro-scene-09',32],['#intro-scene-10',36]
+ ];
+ introTL.set('.intro-frame',{opacity:0,scale:1.1})
+  .set('.intro-center',{opacity:1,y:0,scale:1,filter:'blur(0px)'})
+  .to('.intro-frame:nth-child(1)',{opacity:1,scale:1,duration:.65},0)
+  .to('.intro-pretitle',{opacity:1,y:0,duration:.55},.15)
+  .to('.intro-mark',{opacity:1,scale:1,duration:.8,ease:'expo.out'},.3)
+  .to('.intro-statement',{opacity:1,y:0,duration:.6},.7)
+  .to('.intro-center',{opacity:0,y:-28,scale:.94,filter:'blur(7px)',duration:.45},3.25);
+ shots.slice(1).forEach(([selector,start],index)=>{
+   const previous=shots[index][0];
+   introTL.to(previous,{opacity:0,scale:1.13,duration:.55},start-.45)
+          .to(selector,{opacity:1,scale:1,duration:.7,ease:'power2.out'},start);
+ });
+ introTL
+  .to('.intro-console',{opacity:1,y:0,duration:.55},4.15)
+  .from('.console-lines span:nth-child(even)',{opacity:0,x:-12,stagger:.08,duration:.22},4.45)
+  .to('.intro-console',{opacity:0,x:-25,duration:.35},7.5)
+  .to('.intro-equation',{opacity:1,y:0,duration:.5},8.25)
+  .to('.intro-equation',{opacity:0,y:15,duration:.35},11.55)
+  .to('.war-city',{y:0,duration:1.8,ease:'power3.out'},12.1)
+  .to('.war-sun',{opacity:1,scale:1.1,duration:1.1},12.25)
+  .to('.war-caption',{opacity:1,y:0,duration:.55},12.5)
+  .to('.war-titan',{opacity:1,y:0,scale:1,duration:1,ease:'power3.out'},13)
+  .to('.war-drone',{opacity:1,stagger:.15,duration:.35},13.35)
+  .to('.war-defender',{opacity:1,y:-12,stagger:.2,duration:.5},13.65)
+  .to('.war-titan-limb.left',{rotation:25,duration:.8,yoyo:true,repeat:1},14)
+  .to('.war-titan-limb.right',{rotation:-32,duration:.8,yoyo:true,repeat:1},14.2)
+  .to('.war-blast',{opacity:.9,scale:2.4,duration:.35},14.65)
+  .to('.war-blast',{opacity:0,scale:3.8,duration:.65},15)
+  .to('.intro-android',{opacity:1,y:0,scale:1,duration:.75,ease:'back.out(1.4)'},16.05)
+  .to('.android-aura',{opacity:1,scale:1.15,duration:1},16.2)
+  .to('.android-halo',{rotation:360,duration:3.4,ease:'none'},16.2)
+  .to('.android-head',{rotation:7,duration:.5,yoyo:true,repeat:1},17.1)
+  .to('.android-arm-left',{rotation:-12,duration:.55,yoyo:true,repeat:1},17.4)
+  .to('.android-arm-right',{rotation:12,duration:.55,yoyo:true,repeat:1},17.55)
+  .to('.intro-orbit-label',{opacity:1,duration:.4},18.2)
+  .to('.intro-orbit-label',{opacity:0,duration:.3},19.65)
+  .to('.neural-pulse',{opacity:1,duration:.5},20.1)
+  .to('.drone-pack i',{opacity:1,stagger:.12,y:0,duration:.35},24.1)
+  .to('.drone-pack',{rotation:12,x:20,duration:1.5,ease:'power1.inOut'},25)
+  .to('.frame-aftermath:before',{scale:1.2,rotation:8,duration:3,ease:'none'},28)
+  .to('.core-orb',{opacity:1,scale:1,duration:.8,ease:'expo.out'},32.1)
+  .to('.core-orb',{scale:1.35,duration:2,yoyo:true,repeat:1},33)
+  .to('.intro-final-flash',{opacity:.82,duration:.12},35.9)
+  .to('.intro-final-flash',{opacity:0,duration:.55},36.05)
+  .to('.intro-center',{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.01},36.2)
+  .to('.intro-pretitle',{opacity:1,y:0,duration:.35},36.25)
+  .to('.intro-mark',{opacity:1,scale:1,duration:.65,ease:'back.out(1.3)'},36.35)
+  .to('.intro-line',{width:'78%',duration:.5},36.7)
+  .to('.intro-statement',{opacity:1,y:0,duration:.4},36.85);
 }else{
- document.querySelector('#intro-scene-03')?.classList.add('is-active');
+ document.querySelector('.intro-frame:nth-child(1)')?.classList.add('is-active');
+ document.querySelector('.intro-center')?.classList.add('intro-static-visible');
 }
-function introProgress(now){if(introDone)return;const elapsed=now-introStart,p=Math.min(100,elapsed/21000*100);bar.style.width=p+'%';pct.textContent=Math.floor(p).toString().padStart(2,'0')+'%';for(const item of phases)if(p>=item[1])phase.textContent=item[0];if(p>=100){finishIntro();return}requestAnimationFrame(introProgress)}requestAnimationFrame(introProgress);
+function introProgress(now){if(introDone)return;const elapsed=now-introStart,p=Math.min(100,elapsed/40000*100);bar.style.width=p+'%';pct.textContent=Math.floor(p).toString().padStart(2,'0')+'%';for(const item of phases)if(p>=item[1])phase.textContent=item[0];if(p>=100){finishIntro();return}requestAnimationFrame(introProgress)}requestAnimationFrame(introProgress);
 const scrollBar=$('#scroll-progress'),scrollValue=$('#scroll-value');let scrollTick=false;function updateScrollUI(){const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(1,scrollY/max):0;scrollBar.style.transform='scaleX('+p+')';scrollValue.textContent=Math.round(p*100).toString().padStart(2,'0');scrollTick=false}addEventListener('scroll',()=>{if(!scrollTick){requestAnimationFrame(updateScrollUI);scrollTick=true}},{passive:true});updateScrollUI();
 $('#menu-btn').addEventListener('click',()=>{$('#nav').classList.toggle('open');$('#menu-btn').textContent=$('#nav').classList.contains('open')?'CLOSE ×':'MENU +'});
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
